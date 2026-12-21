@@ -626,6 +626,13 @@ body {
   color: var(--accent-red);
 }
 
+/* Uniform grey outlines */
+.card,
+.card-emphasis,
+.card:hover {
+  border-color: var(--border-soft);
+}
+
 /* Responsive tweak */
 
 @media (min-width: 768px) {
