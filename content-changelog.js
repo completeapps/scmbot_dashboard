@@ -134,15 +134,7 @@ window.views.changelog = function (view) {
   function renderDashColumn() {
     const entries = dashOrderNewestFirst ? [...dashEntries] : [...dashEntries].reverse();
     dashList.innerHTML =
-      entries.map(renderEntry).join('') +
-      `
-      <article class="card card-emphasis">
-        <h2 class="card-title">In Progress</h2>
-        <p class="hero-subtitle" style="margin-top:0.35rem;">
-          Transferring Website to GitHub and Redesign of the style.
-        </p>
-      </article>
-    `;
+      entries.map(renderEntry).join('');
   }
 
   renderBotColumn();
