@@ -608,6 +608,24 @@ body {
   flex-shrink: 0;
 }
 
+/* Centered footer */
+.site-footer {
+  text-align: center;
+}
+
+/* Changelog bullet points */
+.changelog-points {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.changelog-points li::marker {
+  color: var(--accent-red);
+}
+
 /* Responsive tweak */
 
 @media (min-width: 768px) {
