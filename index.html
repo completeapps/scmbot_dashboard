@@ -8,7 +8,7 @@
 </head>
 <body data-page="home">
   <header class="top-bar">
-    <a href="index.html" class="top-bar-left">
+    <a href="#home" class="top-bar-left">
       <span class="logo-mark"></span>
       <span class="site-title">Duo Bot Dashboard</span>
     </a>
@@ -26,40 +26,33 @@
         <button class="side-nav-close" id="sideNavClose" aria-label="Close navigation">×</button>
       </div>
       <ul class="side-nav-links">
-        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="#home" data-nav="home">Home</a></li>
         <li class="nav-group">
           <button class="nav-group-toggle" type="button">
             <span>Groups</span>
             <span class="nav-group-caret">▾</span>
           </button>
           <ul class="nav-group-menu">
-            <li><a href="groups.html" data-nav="groups">All Groups</a></li>
-            <li><a href="tsc.html" data-nav="tsc">TSC</a></li>
+            <li><a href="#groups" data-nav="groups">All Groups</a></li>
+            <li><a href="#tsc" data-nav="tsc">TSC</a></li>
           </ul>
         </li>
-        <li><a href="changelog.html" data-nav="changelog">Changelog</a></li>
-        <li><a href="commands.html" data-nav="commands">Commands</a></li>
+        <li><a href="#changelog" data-nav="changelog">Changelog</a></li>
+        <li><a href="#commands" data-nav="commands">Commands</a></li>
       </ul>
     </div>
   </nav>
   <div class="side-nav-backdrop" id="sideNavBackdrop"></div>
 
-  <main class="page">
-    <section class="hero">
-      <h1 class="hero-title" id="heroTitle"></h1>
-      <p class="hero-subtitle" id="heroSubtitle"></p>
-    </section>
-
-    <section class="grid" id="mainGrid">
-      <!-- Cards injected by content-home.js -->
-    </section>
-  </main>
+  <main class="page" id="view"></main>
 
   <footer class="site-footer">
     <span>© 2026 Complete. All rights reserved.</span>
   </footer>
 
   <script src="script.js"></script>
-  <script src="content-home.js"></script>
+  <script src="content-changelog.js"></script>
+  <script src="content-commands.js"></script>
+  <script src="router.js"></script>
 </body>
 </html>
