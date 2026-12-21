@@ -12,6 +12,16 @@
   // Data: edit here when you add new versions
   const botEntries = [
     {
+      version: 'Duo Bot – v2.0 (Fresh Start)',
+      date: 'December 21, 2026',
+      points: [
+        'Original Duo_Bot code was lost, so the bot is being rebuilt from scratch.',
+        'Rewriting the script with a cleaner structure.',
+        'Source code will now be stored in a GitHub repo.'
+      ],
+      emphasis: true
+    },
+    {
       version: 'Duo Bot – v1.1',
       date: 'October 31, 2025',
       points: [
@@ -21,7 +31,7 @@
         'Began adding playtime tracking.',
         'Created website.'
       ],
-      emphasis: true
+      emphasis: false
     },
     {
       version: 'Duo Bot – v1.0',
@@ -38,6 +48,15 @@
 
   const dashEntries = [
     {
+      version: 'Dashboard – v0.3',
+      date: 'December 21, 2026',
+      points: [
+        'Restarting the project after the original code was lost.',
+        'Dashboard files are now kept in the duobotdashboard GitHub repo.'
+      ],
+      emphasis: true
+    },
+    {
       version: 'Dashboard – v0.2',
       date: 'November 4, 2025',
       points: [
@@ -49,7 +68,7 @@
         'Added Commands page.',
         'Added Stats page.'
       ],
-      emphasis: true
+      emphasis: false
     },
     {
       version: 'Dashboard – v0.1',
