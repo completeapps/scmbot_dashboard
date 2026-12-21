@@ -168,4 +168,4 @@ window.views.changelog = function (view) {
       }
     });
   });
-})();
+};
