@@ -31,7 +31,8 @@ window.views.changelog = function (view) {
       points: [
         'Original Duo_Bot code was lost, so the bot is being rebuilt from scratch.',
         'Rewriting the script with a cleaner structure.',
-        'Source code will now be stored in a GitHub repo.'
+        'Source code will now be stored in a GitHub repo.',
+        'Added terminal control, colored console output, and !coords.'
       ],
       emphasis: true
     },
@@ -66,7 +67,8 @@ window.views.changelog = function (view) {
       date: 'December 21, 2026',
       points: [
         'Restarting the project after the original code was lost.',
-        'Dashboard files are now kept in the duobotdashboard GitHub repo.'
+        'Dashboard files are now kept in the duobotdashboard GitHub repo.',
+        'Merged all pages into a single-page site.'
       ],
       emphasis: true
     },
