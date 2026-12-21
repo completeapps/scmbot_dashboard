@@ -1,19 +1,27 @@
-document.addEventListener('DOMContentLoaded', function () {
-  const titleEl = document.getElementById('heroTitle');
-  const subtitleEl = document.getElementById('heroSubtitle');
-  const tableBody = document.getElementById('commandsTableBody');
-  const filterButtons = document.querySelectorAll('.command-filter');
-  const adminStatus = document.getElementById('adminStatus');
-  const adminUnlockBtn = document.getElementById('adminUnlockBtn');
+window.views.commands = function (view) {
+  view.innerHTML = hero('Commands', 'Documented commands for Duo Bot. Some commands are still being developed.') + `
+    <section class="commands-controls">
+      <div class="command-filters">
+        <button class="command-filter active" data-filter="all">All</button>
+        <button class="command-filter" data-filter="info">Info / Utility</button>
+        <button class="command-filter" data-filter="fun">Fun / Social</button>
+        <button class="command-filter" data-filter="movement">Movement</button>
+        <button class="command-filter" data-filter="admin">Admin</button>
+      </div>
+    </section>
+    <section class="commands-table-wrapper">
+      <div class="commands-table-header">
+        <div>Command</div>
+        <div>Description</div>
+        <div>Category</div>
+        <div>Status</div>
+      </div>
+      <div class="commands-table-body" id="commandsTableBody"></div>
+    </section>
+  `;
 
-  if (!titleEl || !subtitleEl || !tableBody || !adminStatus || !adminUnlockBtn) {
-    return;
-  }
-
-  titleEl.textContent = 'Commands';
-  subtitleEl.textContent = 'Documented commands for Duo Bot. Some commands are still being developed.';
-
-  const ADMIN_PASSWORD = '0000';
+  const tableBody = view.querySelector('#commandsTableBody');
+  const filterButtons = view.querySelectorAll('.command-filter');
 
   const commands = [
     // Existing commands
@@ -47,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
       desc: 'Displays the bot’s current coordinates (planned).' },
     { name: '!serverinfo', category: 'info', status: 'planned', adminOnly: false,
       desc: 'Basic info about the connected server (planned).' },
-    { name: '!ping', category: 'info', status: 'planned', adminOnly: false,
+    { name: '!ping', category: 'info', status: 'available', adminOnly: false,
       desc: 'Shows latency between Duo Bot and the server (planned).' },
     { name: '!coords', category: 'info', status: 'planned', adminOnly: false,
       desc: 'Shortcut to print current coordinates (planned).' },
@@ -127,16 +135,9 @@ document.addEventListener('DOMContentLoaded', function () {
       desc: 'Adds a player to an internal ban list (admin only, planned).' },
     { name: '!kick <player>', category: 'admin', status: 'planned', adminOnly: true,
       desc: 'Requests a kick for the target player (admin only, planned).' }
-  ];
+    ];
 
   let currentFilter = 'all';
-  let adminUnlocked = false;
-
-  try {
-    adminUnlocked = localStorage.getItem('duobotAdmin') === 'true';
-  } catch (e) {
-    adminUnlocked = false;
-  }
 
   function formatCategory(cat) {
     if (cat === 'info') return 'Info / Utility';
@@ -147,27 +148,18 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function renderCommands() {
-    const rows = commands
-      .filter(cmd => {
-        if (!adminUnlocked && cmd.adminOnly) return false;
-        if (currentFilter === 'all') return true;
-        return cmd.category === currentFilter;
-      })
+    tableBody.innerHTML = commands
+      .filter(cmd => currentFilter === 'all' || cmd.category === currentFilter)
       .map(cmd => {
-        let statusClass;
-        let statusLabel;
-
+        let statusClass = 'command-status-planned';
+        let statusLabel = 'Planned';
         if (cmd.status === 'available') {
           statusClass = 'command-status-available';
           statusLabel = 'Available';
         } else if (cmd.category === 'admin') {
           statusClass = 'command-status-admin';
           statusLabel = 'Admin / Planned';
-        } else {
-          statusClass = 'command-status-planned';
-          statusLabel = 'Planned';
         }
-
         return `
           <div class="command-row">
             <div class="command-name">${cmd.name}</div>
@@ -178,21 +170,8 @@ document.addEventListener('DOMContentLoaded', function () {
         `;
       })
       .join('');
-
-    tableBody.innerHTML = rows;
   }
 
-  function updateAdminStatus() {
-    if (adminUnlocked) {
-      adminStatus.textContent = 'Admin view: Unlocked';
-      adminStatus.classList.add('admin-on');
-    } else {
-      adminStatus.textContent = 'Admin view: Locked';
-      adminStatus.classList.remove('admin-on');
-    }
-  }
-
-  // Filter buttons
   filterButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       filterButtons.forEach(b => b.classList.remove('active'));
@@ -202,22 +181,5 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Admin unlock button
-  adminUnlockBtn.addEventListener('click', () => {
-    const input = prompt('Enter admin password:');
-    if (input === null) return;
-    if (input.trim() === ADMIN_PASSWORD) {
-      adminUnlocked = true;
-      try {
-        localStorage.setItem('duobotAdmin', 'true');
-      } catch (e) {}
-      updateAdminStatus();
-      renderCommands();
-    } else {
-      alert('Incorrect password.');
-    }
-  });
-
-  updateAdminStatus();
   renderCommands();
-});
+};
