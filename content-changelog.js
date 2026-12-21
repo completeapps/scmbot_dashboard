@@ -1,13 +1,27 @@
 (function () {
-  const titleEl = document.getElementById('heroTitle');
-  const subtitleEl = document.getElementById('heroSubtitle');
-  const botList = document.getElementById('botList');
-  const dashList = document.getElementById('dashList');
+window.views.changelog = function (view) {
+  view.innerHTML = hero('Changelog', 'History of Duo Bot and dashboard updates.') + `
+    <section class="changelog-grid">
+      <div class="changelog-column">
+        <div class="changelog-column-header">
+          <h2>Duo Bot</h2>
+          <button class="order-toggle" data-target="bot">Order: Newest → Oldest</button>
+        </div>
+        <div class="changelog-column-list" id="botList"></div>
+      </div>
+      <div class="changelog-divider"></div>
+      <div class="changelog-column">
+        <div class="changelog-column-header">
+          <h2>Dashboard</h2>
+          <button class="order-toggle" data-target="dash">Order: Newest → Oldest</button>
+        </div>
+        <div class="changelog-column-list" id="dashList"></div>
+      </div>
+    </section>
+  `;
 
-  if (!titleEl || !subtitleEl || !botList || !dashList) return;
-
-  titleEl.textContent = 'Changelog';
-  subtitleEl.textContent = 'History of Duo Bot and dashboard updates.';
+  const botList = view.querySelector('#botList');
+  const dashList = view.querySelector('#dashList');
 
   // Data: edit here when you add new versions
   const botEntries = [
