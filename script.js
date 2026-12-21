@@ -43,7 +43,7 @@ window.views.home = function (view) {
         <h2 class="card-title">Bot Overview</h2>
         <ul class="meta-list">
           <li><span class="meta-label">Creator:</span> <span class="meta-value">DouOiledUp</span></li>
-          <li><span class="meta-label">Version:</span> <span class="meta-value">v2.0</span></li>
+          <li><span class="meta-label">Version:</span> <span class="meta-value">v2.1</span></li>
           <li>
             <span class="meta-label">Status:</span>
             <span class="meta-value status-badge status-offline">Not Functioning</span>
