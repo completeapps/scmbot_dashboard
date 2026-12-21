@@ -24,15 +24,27 @@ window.views.changelog = function (view) {
 
   const botEntries = [
     {
+      version: 'Duo Bot – v2.1 (Code Recovered)',
+      date: 'December 21, 2026',
+      points: [
+        'Recovered parts of the original Duo_Bot code and reused only what was needed.',
+        'Added terminal control: type in the console to chat or run commands without opening Minecraft.',
+        'Added color-coded console output: server messages in blue, bot messages in green.',
+        'Fixed text disappearing while typing in the console.',
+        'Added the !coords command.',
+        'Login password moved to a private .env file.',
+        'Source code is now stored in a private GitHub repo.'
+      ],
+      emphasis: true
+    },
+    {
       version: 'Duo Bot – v2.0 (Fresh Start)',
       date: 'December 21, 2026',
       points: [
-        'Original Duo_Bot code was lost, so the bot is being rebuilt from scratch.',
-        'Rewriting the script with a cleaner structure.',
-        'Source code will now be stored in a GitHub repo.',
-        'Added terminal control, colored console output, and !coords.'
+        'Original Duo_Bot code was lost, so the bot was rebuilt from scratch.',
+        'Rewrote the script with a cleaner structure.'
       ],
-      emphasis: true
+      emphasis: false
     },
     {
       version: 'Duo Bot – v1.1',
@@ -66,7 +78,9 @@ window.views.changelog = function (view) {
       points: [
         'Restarting the project after the original code was lost.',
         'Dashboard files are now kept in the duobotdashboard GitHub repo.',
-        'Merged all pages into a single-page site.'
+        'Merged all pages into a single-page site.',
+        'Removed the logo and the admin password feature.',
+        'Added bullet points to the changelog.'
       ],
       emphasis: true
     },
@@ -98,15 +112,13 @@ window.views.changelog = function (view) {
 
   function renderEntry(entry) {
     const emphasisClass = entry.emphasis ? ' card-emphasis' : '';
-    const pointsHtml = entry.points
-      .map(p => `<li><span class="meta-value">${p}</span></li>`)
-      .join('');
+    const pointsHtml = entry.points.map(p => `<li>${p}</li>`).join('');
 
     return `
       <article class="card${emphasisClass}">
         <h2 class="card-title">${entry.version}</h2>
         <p class="hero-subtitle" style="margin-top:0.35rem;">${entry.date}</p>
-        <ul class="meta-list" style="margin-top:0.75rem;">${pointsHtml}</ul>
+        <ul class="changelog-points">${pointsHtml}</ul>
       </article>
     `;
   }
