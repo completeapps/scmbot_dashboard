@@ -73,7 +73,7 @@ window.views.changelog = function (view) {
 
   const dashEntries = [
     {
-      version: 'Dashboard – v0.3',
+      version: 'Dashboard – v1.0 (Site Transferred)',
       date: 'December 21, 2026',
       points: [
         'Restarting the project after the original code was lost.',
