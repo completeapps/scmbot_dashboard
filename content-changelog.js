@@ -148,7 +148,7 @@ window.views.changelog = function (view) {
   renderDashColumn();
 
   // Wire up order toggle buttons
-  const orderButtons = document.querySelectorAll('.order-toggle');
+  const orderButtons = view.querySelectorAll('.order-toggle');
 
   orderButtons.forEach(btn => {
     btn.addEventListener('click', () => {
