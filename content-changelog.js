@@ -1,4 +1,3 @@
-(function () {
 window.views.changelog = function (view) {
   view.innerHTML = hero('Changelog', 'History of Duo Bot and dashboard updates.') + `
     <section class="changelog-grid">
@@ -23,7 +22,6 @@ window.views.changelog = function (view) {
   const botList = view.querySelector('#botList');
   const dashList = view.querySelector('#dashList');
 
-  // Data: edit here when you add new versions
   const botEntries = [
     {
       version: 'Duo Bot – v2.0 (Fresh Start)',
@@ -107,12 +105,8 @@ window.views.changelog = function (view) {
     return `
       <article class="card${emphasisClass}">
         <h2 class="card-title">${entry.version}</h2>
-        <p class="hero-subtitle" style="margin-top:0.35rem;">
-          ${entry.date}
-        </p>
-        <ul class="meta-list" style="margin-top:0.75rem;">
-          ${pointsHtml}
-        </ul>
+        <p class="hero-subtitle" style="margin-top:0.35rem;">${entry.date}</p>
+        <ul class="meta-list" style="margin-top:0.75rem;">${pointsHtml}</ul>
       </article>
     `;
   }
@@ -121,18 +115,12 @@ window.views.changelog = function (view) {
   let dashOrderNewestFirst = true;
 
   function renderBotColumn() {
-    const entries = botOrderNewestFirst
-      ? [...botEntries]
-      : [...botEntries].reverse();
-
+    const entries = botOrderNewestFirst ? [...botEntries] : [...botEntries].reverse();
     botList.innerHTML = entries.map(renderEntry).join('');
   }
 
   function renderDashColumn() {
-    const entries = dashOrderNewestFirst
-      ? [...dashEntries]
-      : [...dashEntries].reverse();
-
+    const entries = dashOrderNewestFirst ? [...dashEntries] : [...dashEntries].reverse();
     dashList.innerHTML =
       entries.map(renderEntry).join('') +
       `
@@ -145,27 +133,19 @@ window.views.changelog = function (view) {
     `;
   }
 
-  // Initial render
   renderBotColumn();
   renderDashColumn();
 
-  // Wire up order toggle buttons
-  const orderButtons = view.querySelectorAll('.order-toggle');
-
-  orderButtons.forEach(btn => {
+  view.querySelectorAll('.order-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.target;
       if (target === 'bot') {
         botOrderNewestFirst = !botOrderNewestFirst;
-        btn.textContent = botOrderNewestFirst
-          ? 'Order: Newest → Oldest'
-          : 'Order: Oldest → Newest';
+        btn.textContent = botOrderNewestFirst ? 'Order: Newest → Oldest' : 'Order: Oldest → Newest';
         renderBotColumn();
       } else if (target === 'dash') {
         dashOrderNewestFirst = !dashOrderNewestFirst;
-        btn.textContent = dashOrderNewestFirst
-          ? 'Order: Newest → Oldest'
-          : 'Order: Oldest → Newest';
+        btn.textContent = dashOrderNewestFirst ? 'Order: Newest → Oldest' : 'Order: Oldest → Newest';
         renderDashColumn();
       }
     });
