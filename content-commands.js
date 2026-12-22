@@ -31,7 +31,7 @@ window.views.commands = function (view) {
     // Available (in the bot code)
     c('.ping', 'info', A, "Replies with Pong! to show the bot is online."),
     c('.coords', 'info', A, "Says the bot's current coordinates and dimension in chat."),
-    c('.leave', 'admin', A, "Makes the bot say goodbye and disconnect from the server."),
+    c('.leave', 'admin', A, "Makes the bot say goodbye and disconnect from the server (admin only)."),
 
     c('.repo', 'info', A, "Sends the link to the Duo Bot dashboard."),
 
@@ -72,14 +72,15 @@ window.views.commands = function (view) {
     c('.descend', 'movement', P, "Safely moves downward."),
 
     // Admin
-    c('.shutdown', 'admin', P, "Safely disconnects Duo Bot from the server."),
-    c('.restart', 'admin', P, "Restarts the bot process."),
+    c('.shutdown', 'admin', A, "Safely disconnects Duo Bot from the server."),
+    c('.restart', 'admin', A, "Restarts the bot process."),
     c('.reload', 'admin', P, "Reloads configuration and scripts."),
     c('.saveconfig', 'admin', P, "Saves current settings to config."),
     c('.sethome', 'admin', P, "Sets the current position as home."),
     c('.delhome', 'admin', P, "Removes the saved home position."),
     c('.tp <player>', 'admin', P, "Teleports a player to Duo Bot or a set location."),
-    c('.mute <player>', 'admin', P, "Marks a player as muted for Duo Bot responses."),
+    c('.mute <player>', 'admin', A, "Marks a player as muted for Duo Bot responses."),
+    c('.unmute <player>', 'admin', A, "Stops ignoring a muted player."),
     c('.ban <player>', 'admin', P, "Adds a player to an internal ban list."),
     c('.kick <player>', 'admin', P, "Requests a kick for the target player.")
   ];
