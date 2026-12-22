@@ -28,6 +28,8 @@ window.views.changelog = function (view) {
       date: 'December 21, 2026',
       points: [
         'Added more commands.',
+        'Added admin commands.',
+        'Made .leave admin only.',
         'Changed the command prefix from ! to . (for example, .ping).',
         'Added a short cooldown to the new commands.',
         'Removed auto-reconnect and auto-register.'
