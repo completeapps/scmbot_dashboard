@@ -27,8 +27,8 @@ window.views.changelog = function (view) {
       version: 'Duo Bot – v2.2 (New Commands)',
       date: 'December 21, 2026',
       points: [
-        'Added !health, !time, !nearby and !inventory.',
-        'Added !coinflip, !roll, !magic8, !roast and !compliment.',
+        'Added more commands.',
+        'Changed the command prefix from ! to . (for example, .ping).',
         'Added a short cooldown to the new commands.',
         'Removed auto-reconnect and auto-register.'
       ],
