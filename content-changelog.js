@@ -24,6 +24,15 @@ window.views.changelog = function (view) {
 
   const botEntries = [
     {
+      version: 'SCMBot – v2.3 (Name Change)',
+      date: 'December 22, 2026',
+      points: [
+        'Changed the name from Duo Bot to SCMBot.',
+        'Everything changes in the next version of the website.'
+      ],
+      emphasis: true
+    },
+    {
       version: 'Duo Bot – v2.2 (New Commands)',
       date: 'December 21, 2026',
       points: [
@@ -34,7 +43,7 @@ window.views.changelog = function (view) {
         'Added a short cooldown to the new commands.',
         'Removed auto-reconnect and auto-register.'
       ],
-      emphasis: true
+      emphasis: false
     },
     {
       version: 'Duo Bot – v2.1 (Code Recovered)',
