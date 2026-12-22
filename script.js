@@ -32,55 +32,73 @@ menuToggle.addEventListener('click', () => {
 sideNavClose.addEventListener('click', closeNav);
 sideNavBackdrop.addEventListener('click', closeNav);
 
-const groupToggle = document.querySelector('.nav-group-toggle');
-const groupMenu = document.querySelector('.nav-group-menu');
-groupToggle.addEventListener('click', () => groupMenu.classList.toggle('open'));
-
 window.views.home = function (view) {
+  const row = (label, id, text) => `<li><span class="meta-label">${label}:</span> <span class="meta-value" id="${id}">${text}</span></li>`;
   view.innerHTML = hero('SCMBot Dashboard', 'Welcome to the SCMBot Dashboard!') + `
     <section class="grid">
       <article class="card card-emphasis">
-        <h2 class="card-title">Bot Overview</h2>
+        <h2 class="card-title">SCMBot</h2>
         <ul class="meta-list">
-          <li><span class="meta-label">Creator:</span> <span class="meta-value">DouOiledUp</span></li>
-          <li><span class="meta-label">Version:</span> <span class="meta-value">v2.3</span></li>
-          <li>
-            <span class="meta-label">Status:</span>
-            <span class="meta-value status-badge status-offline">Not Functioning</span>
-          </li>
-          <li><span class="meta-label">Active Since:</span> <span class="meta-value">October 30, 2025</span></li>
+          ${row('Status', 'botState', 'Checking…')}
+          ${row('Health', 'botHealth', '–')}
+          ${row('Food', 'botFood', '–')}
+          ${row('Online for', 'botUptime', '–')}
+          ${row('Creator', 'creator', 'DouOiledUp')}
+          ${row('Version', 'version', 'v2.3')}
+          ${row('Active since', 'since', 'October 30, 2025')}
+        </ul>
+      </article>
+      <article class="card">
+        <h2 class="card-title">nobnot.org</h2>
+        <ul class="meta-list">
+          ${row('Server', 'srvState', 'Checking…')}
+          ${row('Players', 'srvPlayers', '–')}
+          ${row('Game version', 'srvVersion', '–')}
+          ${row('Message', 'srvMotd', '–')}
         </ul>
       </article>
     </section>
   `;
-};
 
-window.views.groups = function (view) {
-  view.innerHTML = hero('Groups', 'Overview of bot-related groups.') + `
-    <section class="grid two-column">
-      <a href="#tsc" class="card card-emphasis" style="text-decoration:none; color:inherit;">
-        <h2 class="card-title">TSC</h2>
-        <p class="hero-subtitle" style="margin-top:0.35rem;">Primary group associated with SCMBot.</p>
-      </a>
-      <article class="card">
-        <h2 class="card-title">Reserved Slot</h2>
-        <p class="hero-subtitle" style="margin-top:0.35rem;">Space for another group when you are ready.</p>
-      </article>
-    </section>
-  `;
-};
+  const set = (id, text) => { view.querySelector('#' + id).textContent = text; };
+  const badge = (id, text, online) => {
+    set(id, text);
+    view.querySelector('#' + id).className = 'meta-value status-badge ' + (online ? 'status-online' : 'status-offline');
+  };
 
-window.views.tsc = function (view) {
-  view.innerHTML = hero('TSC', 'Details for the TSC group.') + `
-    <section class="grid two-column">
-      <article class="card card-emphasis">
-        <h2 class="card-title">Members</h2>
-        <p class="hero-subtitle" style="margin-top:0.35rem;">Add member details here when you are ready.</p>
-      </article>
-      <article class="card card-emphasis">
-        <h2 class="card-title">Creation Date</h2>
-        <p class="hero-subtitle" style="margin-top:0.35rem;">Specify when TSC was created and any relevant notes.</p>
-      </article>
-    </section>
-  `;
+  async function loadServer() {
+    try {
+      const res = await fetch('https://api.mcsrvstat.us/3/nobnot.org');
+      if (!res.ok) throw new Error(res.status);
+      const d = await res.json();
+      badge('srvState', d.online ? 'Online' : 'Offline', d.online);
+      set('srvPlayers', d.online && d.players ? `${d.players.online} / ${d.players.max}` : '–');
+      set('srvVersion', (d.online && d.version) || '–');
+      set('srvMotd', (d.online && d.motd && d.motd.clean.join(' ').trim()) || '–');
+    } catch (e) {
+      set('srvState', 'Could not load');
+    }
+  }
+
+  async function loadBot() {
+    const { supabaseUrl, supabaseKey } = window.SCM_CONFIG;
+    if (!supabaseUrl || !supabaseKey) return set('botState', 'Not set up yet');
+    try {
+      const res = await fetch(`${supabaseUrl}/rest/v1/bot_status?id=eq.1&select=*`, { headers: { apikey: supabaseKey } });
+      if (!res.ok) throw new Error(res.status);
+      const [b] = await res.json();
+      const online = !!b && b.online && Date.now() - new Date(b.updated_at) < 90000;
+      badge('botState', online ? 'Online' : 'Offline', online);
+      set('botHealth', online ? `${Math.ceil(b.health)} / 20` : '–');
+      set('botFood', online ? `${b.food} / 20` : '–');
+      const mins = online ? Math.floor((Date.now() - new Date(b.online_since)) / 60000) : 0;
+      set('botUptime', online ? `${Math.floor(mins / 60)}h ${mins % 60}m` : '–');
+    } catch (e) {
+      set('botState', 'Could not load');
+    }
+  }
+
+  const refresh = () => { loadServer(); loadBot(); };
+  refresh();
+  window.statusTimer = setInterval(refresh, 60000);
 };

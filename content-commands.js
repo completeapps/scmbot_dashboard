@@ -1,6 +1,8 @@
 window.views.commands = function (view) {
   view.innerHTML = hero('Commands', 'Documented commands for SCMBot. Some commands are still being developed.') + `
     <section class="commands-controls">
+      <input type="search" id="commandSearch" class="command-search" placeholder="Search commands" aria-label="Search commands">
+      <p class="hero-subtitle" id="commandNote">Click a command to copy it.</p>
       <div class="command-filters">
         <button class="command-filter active" data-filter="all">All</button>
         <button class="command-filter" data-filter="info">Info / Utility</button>
@@ -97,7 +99,8 @@ window.views.commands = function (view) {
 
   function renderCommands() {
     tableBody.innerHTML = commands
-      .filter(cmd => currentFilter === 'all' || cmd.category === currentFilter)
+      .filter(cmd => (currentFilter === 'all' || cmd.category === currentFilter) &&
+        `${cmd.name} ${cmd.desc}`.toLowerCase().includes(search.value.trim().toLowerCase()))
       .map(cmd => {
         let statusClass = 'command-status-planned';
         let statusLabel = 'Planned';
@@ -110,15 +113,29 @@ window.views.commands = function (view) {
         }
         return `
           <div class="command-row">
-            <div class="command-name">${cmd.name}</div>
+            <button type="button" class="command-name" data-copy="${cmd.name.split(' ')[0]}">${cmd.name.replace(/</g, '&lt;')}</button>
             <div class="command-desc">${cmd.desc}</div>
             <div class="command-category">${formatCategory(cmd.category)}</div>
             <div><span class="command-status-badge ${statusClass}">${statusLabel}</span></div>
           </div>
         `;
       })
-      .join('');
+      .join('') || '<div class="command-row">No commands match your search.</div>';
   }
+
+  const search = view.querySelector('#commandSearch');
+  const note = view.querySelector('#commandNote');
+  search.addEventListener('input', renderCommands);
+  tableBody.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      note.textContent = `Copied ${btn.dataset.copy}`;
+    } catch (err) {
+      note.textContent = 'Could not copy. Select the text instead.';
+    }
+  });
 
   filterButtons.forEach(btn => {
     btn.addEventListener('click', () => {

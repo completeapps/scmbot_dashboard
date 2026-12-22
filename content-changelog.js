@@ -95,6 +95,17 @@ window.views.changelog = function (view) {
 
   const dashEntries = [
     {
+      version: 'Dashboard – v1.1 (Live Status)',
+      date: 'December 22, 2026',
+      points: [
+        'Added live nobnot.org server stats.',
+        'Added live bot status.',
+        'Added command search and click to copy.',
+        'Removed the Groups pages.'
+      ],
+      emphasis: true
+    },
+    {
       version: 'Dashboard – v1.0 (Site Transferred)',
       date: 'December 21, 2026',
       points: [
@@ -104,7 +115,7 @@ window.views.changelog = function (view) {
         'Removed the logo and the admin password feature.',
         'Added bullet points to the changelog.'
       ],
-      emphasis: true
+      emphasis: false
     },
     {
       version: 'Dashboard – v0.2',
