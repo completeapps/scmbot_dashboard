@@ -24,6 +24,18 @@ window.views.changelog = function (view) {
 
   const botEntries = [
     {
+      version: 'Duo Bot – v2.2 (New Commands)',
+      date: 'December 21, 2026',
+      points: [
+        'Added !health, !time, !nearby and !inventory.',
+        'Added !coinflip, !roll, !magic8, !meme, !quote, !fact, !gif, !roast and !compliment.',
+        'Added a short cooldown to the new commands.',
+        'Added !seen (admin only).',
+        'Removed auto-reconnect and auto-register.'
+      ],
+      emphasis: true
+    },
+    {
       version: 'Duo Bot – v2.1 (Code Recovered)',
       date: 'December 21, 2026',
       points: [
@@ -35,7 +47,7 @@ window.views.changelog = function (view) {
         'Login password moved to a private .env file.',
         'Source code is now stored in a private GitHub repo.'
       ],
-      emphasis: true
+      emphasis: false
     },
     {
       version: 'Duo Bot – v2.0 (Fresh Start)',
