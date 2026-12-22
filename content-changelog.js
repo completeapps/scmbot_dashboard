@@ -28,9 +28,8 @@ window.views.changelog = function (view) {
       date: 'December 21, 2026',
       points: [
         'Added !health, !time, !nearby and !inventory.',
-        'Added !coinflip, !roll, !magic8, !meme, !quote, !fact, !gif, !roast and !compliment.',
+        'Added !coinflip, !roll, !magic8, !roast and !compliment.',
         'Added a short cooldown to the new commands.',
-        'Added !seen (admin only).',
         'Removed auto-reconnect and auto-register.'
       ],
       emphasis: true
