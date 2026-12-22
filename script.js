@@ -37,13 +37,13 @@ const groupMenu = document.querySelector('.nav-group-menu');
 groupToggle.addEventListener('click', () => groupMenu.classList.toggle('open'));
 
 window.views.home = function (view) {
-  view.innerHTML = hero('Duo Bot Dashboard', 'Welcome to the Duo Bot Dashboard!') + `
+  view.innerHTML = hero('SCMBot Dashboard', 'Welcome to the SCMBot Dashboard!') + `
     <section class="grid">
       <article class="card card-emphasis">
         <h2 class="card-title">Bot Overview</h2>
         <ul class="meta-list">
           <li><span class="meta-label">Creator:</span> <span class="meta-value">DouOiledUp</span></li>
-          <li><span class="meta-label">Version:</span> <span class="meta-value">v2.2</span></li>
+          <li><span class="meta-label">Version:</span> <span class="meta-value">v2.3</span></li>
           <li>
             <span class="meta-label">Status:</span>
             <span class="meta-value status-badge status-offline">Not Functioning</span>
@@ -60,7 +60,7 @@ window.views.groups = function (view) {
     <section class="grid two-column">
       <a href="#tsc" class="card card-emphasis" style="text-decoration:none; color:inherit;">
         <h2 class="card-title">TSC</h2>
-        <p class="hero-subtitle" style="margin-top:0.35rem;">Primary group associated with Duo Bot.</p>
+        <p class="hero-subtitle" style="margin-top:0.35rem;">Primary group associated with SCMBot.</p>
       </a>
       <article class="card">
         <h2 class="card-title">Reserved Slot</h2>
