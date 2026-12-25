@@ -1,9 +1,9 @@
 window.views.changelog = function (view) {
-  view.innerHTML = hero('Changelog', 'History of SMBot and dashboard updates.') + `
+  view.innerHTML = hero('Changelog', 'History of Duo Bot and dashboard updates.') + `
     <section class="changelog-grid">
       <div class="changelog-column">
         <div class="changelog-column-header">
-          <h2>SMBot</h2>
+          <h2>Duo Bot</h2>
           <button class="order-toggle" data-target="bot">Order: Newest → Oldest</button>
         </div>
         <div class="changelog-column-list" id="botList"></div>
@@ -24,23 +24,13 @@ window.views.changelog = function (view) {
 
   const botEntries = [
     {
-      version: 'SMBot – v2.4 (SabrinaMommyBot)',
-      date: 'December 24, 2026',
-      points: [
-        'Changed the in-game name to SabrinaMommyBot.',
-        'Added .online to list the players on the server.',
-        'Commands like .online can now be run from the terminal.'
-      ],
-      emphasis: true
-    },
-    {
-      version: 'SMBot – v2.3 (Name Change)',
+      version: 'SCMBot – v2.3 (Name Change)',
       date: 'December 22, 2026',
       points: [
-        'Changed the name from Duo Bot to SMBot.',
+        'Changed the name from Duo Bot to SCMBot.',
         'Everything changes in the next version of the website.'
       ],
-      emphasis: false
+      emphasis: true
     },
     {
       version: 'Duo Bot – v2.2 (New Commands)',
@@ -105,15 +95,6 @@ window.views.changelog = function (view) {
 
   const dashEntries = [
     {
-      version: 'Dashboard – v1.2 (SMBot Name)',
-      date: 'December 24, 2026',
-      points: [
-        'Shortened the bot name to SMBot across the dashboard.',
-        'Updated the changelog heading to mention SMBot.'
-      ],
-      emphasis: true
-    },
-    {
       version: 'Dashboard – v1.1 (Live Status)',
       date: 'December 22, 2026',
       points: [
@@ -122,7 +103,7 @@ window.views.changelog = function (view) {
         'Added command search and click to copy.',
         'Removed the Groups pages.'
       ],
-      emphasis: false
+      emphasis: true
     },
     {
       version: 'Dashboard – v1.0 (Site Transferred)',
