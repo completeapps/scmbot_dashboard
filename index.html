@@ -1,48 +1,34 @@
+
+
+
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>SCMBot Dashboard</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body data-page="home">
-  <header class="top-bar">
-    <a href="#home" class="top-bar-left">
-      <span class="site-title">SCMBot Dashboard</span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </header>
-
-  <nav class="side-nav" id="sideNav">
-    <div class="side-nav-inner">
-      <div class="side-nav-header">
-        <span class="side-nav-title">Navigation</span>
-        <button class="side-nav-close" id="sideNavClose" aria-label="Close navigation">×</button>
-      </div>
-      <ul class="side-nav-links">
-        <li><a href="#home" data-nav="home">Home</a></li>
-        <li><a href="#changelog" data-nav="changelog">Changelog</a></li>
-        <li><a href="#commands" data-nav="commands">Commands</a></li>
-      </ul>
-    </div>
-  </nav>
-  <div class="side-nav-backdrop" id="sideNavBackdrop"></div>
-
-  <main class="page" id="view"></main>
-
-  <footer class="site-footer">
-    <span>© 2026 Complete. All rights reserved.</span>
-  </footer>
-
-  <script src="config.js"></script>
-  <script src="script.js"></script>
-  <script src="content-changelog.js"></script>
-  <script src="content-commands.js"></script>
-  <script src="router.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Complete Ledger</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{--bg:#000;--fg:#fff;--muted:#999;--border:#333;--panel:rgba(20,20,20,.5);font-family:'Courier New',monospace;background:var(--bg);color:var(--fg);min-height:100vh;padding:20px;display:flex;flex-direction:column;color-scheme:dark}body.light{--bg:#f5f5f5;--fg:#000;--muted:#666;--border:#ccc;--panel:#fff;color-scheme:light}.page{width:100%;max-width:1100px;margin:auto;flex:1}header{text-align:center;position:relative;padding-top:40px;margin-bottom:32px}.brand{width:72px;height:72px;border:2px solid var(--fg);border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:32px;font-weight:bold}h1{font-size:1.8rem;letter-spacing:.18em}header p{margin-top:6px;color:var(--muted);font-size:.9rem;line-height:1.5}.mode{position:absolute;right:0;top:40px;width:36px;height:36px;border-radius:50%;padding:0}button,input,select,textarea{font:inherit}button{cursor:pointer;background:transparent;color:var(--fg);border:1px solid var(--border);padding:9px 14px;font-size:13px}button:hover{border-color:var(--muted)}button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:3px}.primary{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:bold}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:30px}.stat{padding:24px;border:1px solid var(--border);background:var(--panel)}.stat p{color:var(--muted);font-size:13px;margin-bottom:12px}.stat strong{font-size:25px;overflow-wrap:anywhere}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:20px}h2{font-size:24px;letter-spacing:-.5px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}input,select,textarea{background:var(--bg);color:var(--fg);border:1px solid var(--border);padding:12px;font-size:14px;min-width:0}input:focus,select:focus,textarea:focus{outline:1px solid var(--muted)}#search{flex:1;min-width:180px}.table-wrap{overflow-x:auto;border:1px solid var(--border)}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;min-width:740px}th{color:var(--muted);font-weight:normal}th,td{padding:16px;border-bottom:1px solid var(--border);vertical-align:top}tbody tr:last-child td{border-bottom:0}td{overflow-wrap:anywhere;max-width:260px}.amount{white-space:nowrap}.actions{display:flex;gap:6px}.actions button{padding:5px 8px;font-size:12px}.empty{text-align:center;color:var(--muted);padding:35px}.note{color:var(--muted);font-size:12px;line-height:1.7;margin-top:16px}.footer{margin-top:40px;padding:20px;text-align:center;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}dialog{background:var(--bg);color:var(--fg);border:1px solid var(--border);padding:28px;width:min(460px,calc(100% - 30px));margin:auto;max-height:90vh;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.9)}.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}h3{font-size:20px}label{display:block;font-size:12px;color:var(--muted);margin-bottom:15px}label input,label select,label textarea{display:block;width:100%;margin-top:7px}textarea{resize:vertical;min-height:70px}.form-buttons{display:flex;gap:10px}.form-buttons .primary{flex:1}#message{color:var(--muted);font-size:13px;margin-bottom:12px}a{color:inherit}@media(max-width:650px){body{padding:15px}.stats{gap:10px;grid-template-columns:1fr}.stat{padding:18px}.stat strong{font-size:23px}.section-head{align-items:flex-start}h1{font-size:1.45rem}.tools>*{flex:1}}
+</style></head><body><div class="page"><header><div class="brand" aria-hidden="true">C</div><button class="mode" id="theme" aria-label="Toggle light or dark mode">●</button><h1>COMPLETE LEDGER</h1><p>a simple record of what you pay.</p></header>
+<section class="stats" aria-label="Payment totals"><div class="stat"><p>Paid this month</p><strong id="monthTotal">$0.00</strong></div><div class="stat"><p>Paid all time</p><strong id="allTotal">$0.00</strong></div><div class="stat"><p>Payments recorded</p><strong id="count">0</strong></div></section>
+<main><div class="section-head"><h2>Payments</h2><button class="primary" id="add">+ Add Payment</button></div><div class="tools"><input id="search" type="search" placeholder="Search payments..." aria-label="Search payments"><input id="month" type="month" aria-label="Filter by month"><button id="reset">Reset filters</button><button id="export">Export backup</button><button id="import">Import backup</button><input id="file" type="file" accept="application/json,.json" hidden></div><p id="message" role="status"></p><div class="table-wrap"><table><thead><tr><th scope="col">Date paid</th><th scope="col">Paid to / What for</th><th scope="col">Amount</th><th scope="col">Method</th><th scope="col">Notes</th><th scope="col">Actions</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">Saved in this browser only. No cloud sync or password protection. Export backups regularly; clearing browser data can erase this ledger. Do not enter card numbers, passwords, or banking credentials.<br>Totals include all recorded payments, regardless of filters. Amounts are in USD. This page records payments; it does not send money.</p></main></div><footer class="footer">COMPLETE / LEDGER</footer>
+<dialog id="editor"><form id="form"><div class="dialog-head"><h3 id="dialogTitle">Add Payment</h3><button type="button" id="close" aria-label="Close">×</button></div><label>Date paid<input id="date" type="date" required></label><label>Paid to / What for<input id="description" maxlength="150" required placeholder="e.g., Alex — lunch"></label><label>Amount (USD)<input id="amount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="0.00"></label><label>Payment method<select id="method"><option>Cash</option><option>Debit card</option><option>Credit card</option><option>Bank transfer</option><option>Venmo</option><option>Cash App</option><option>PayPal</option><option>Other</option></select></label><label>Notes (optional)<textarea id="notes" maxlength="1000" placeholder="e.g., Paid in full"></textarea></label><div class="form-buttons"><button type="submit" class="primary">Save Payment</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),key='complete-ledger-v1',money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let payments=[],editing=null,storageOK=true;
+function valid(p){return p&&typeof p.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&!isNaN(new Date(p.date+'T12:00:00').valueOf())&&typeof p.description==='string'&&p.description.trim().length>0&&p.description.length<=150&&Number.isSafeInteger(p.cents)&&p.cents>0&&p.cents<=10000000000&&typeof p.method==='string'&&p.method.length<=100&&typeof p.notes==='string'&&p.notes.length<=1000}
+try{const raw=localStorage.getItem(key);if(raw!==null){const parsed=JSON.parse(raw);if(!Array.isArray(parsed)||!parsed.every(valid))throw Error();payments=parsed}document.body.classList.toggle('light',localStorage.getItem('complete-theme')==='light')}catch(e){storageOK=false;$('message').textContent='Stored data could not be read. Editing is disabled to avoid overwriting it.';$('add').disabled=true;$('import').disabled=true}
+function themeIcon(){$('theme').textContent=document.body.classList.contains('light')?'○':'●'}themeIcon();$('theme').onclick=()=>{const light=document.body.classList.toggle('light');themeIcon();try{localStorage.setItem('complete-theme',light?'light':'dark')}catch{}};
+function commit(next){if(!storageOK)return false;try{localStorage.setItem(key,JSON.stringify(next));payments=next;render();$('message').textContent='Saved in this browser.';return true}catch{$('message').textContent='Could not save. Browser storage may be full or unavailable. Export a backup.';return false}}
+function render(){
+$('monthTotal').textContent=money(payments.filter(p=>p.date.startsWith(today().slice(0,7))).reduce((s,p)=>s+p.cents,0));$('allTotal').textContent=money(payments.reduce((s,p)=>s+p.cents,0));$('count').textContent=payments.length;
+const q=$('search').value.toLowerCase().trim(),m=$('month').value;
+const shown=payments.filter(p=>(!m||p.date.startsWith(m))&&[p.description,p.method,p.notes,p.date].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));$('rows').replaceChildren();
+if(!shown.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent=payments.length?'No payments match your filters.':'No payments yet. Add your first payment.';tr.append(td);$('rows').append(tr)}
+for(const p of shown){const tr=document.createElement('tr');[p.date,p.description,money(p.cents),p.method,p.notes||'—'].forEach((value,i)=>{const td=document.createElement('td');td.textContent=value;if(i===2)td.className='amount';tr.append(td)});const td=document.createElement('td'),actions=document.createElement('div');actions.className='actions';for(const action of ['Edit','Delete']){const b=document.createElement('button');b.textContent=action;b.disabled=!storageOK;b.setAttribute('aria-label',action+' payment: '+p.description);b.onclick=()=>{if(action==='Edit')open(p);else if(confirm('Delete payment to / for '+p.description+' ('+money(p.cents)+')?'))commit(payments.filter(x=>x.id!==p.id))};actions.append(b)}td.append(actions);tr.append(td);$('rows').append(tr)}}
+function open(p){editing=p?p.id:null;$('form').reset();$('dialogTitle').textContent=p?'Edit Payment':'Add Payment';$('date').value=p?p.date:today();$('description').value=p?p.description:'';$('amount').value=p?(p.cents/100).toFixed(2):'';$('method').value=p?p.method:'Cash';$('notes').value=p?p.notes:'';$('editor').showModal();$('description').focus()}
+$('add').onclick=()=>open();for(const id of ['close','cancel'])$(id).onclick=()=>$('editor').close();
+$('form').onsubmit=e=>{e.preventDefault();const description=$('description').value.trim();if(!description){$('description').setCustomValidity('Enter a description.');$('description').reportValidity();return}const p={id:editing||crypto.randomUUID(),date:$('date').value,description,cents:Math.round(Number($('amount').value)*100),method:$('method').value,notes:$('notes').value.trim()};if(!valid(p))return;if(commit(editing?payments.map(x=>x.id===editing?p:x):[...payments,p]))$('editor').close()};$('description').oninput=()=>$('description').setCustomValidity('');
+$('search').oninput=render;$('month').oninput=render;$('reset').onclick=()=>{$('search').value='';$('month').value='';render()};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,payments},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='complete-ledger-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{const file=$('file').files[0];if(!file)return;try{if(file.size>5000000)throw Error();const data=JSON.parse(await file.text());if(data.version!==1||!Array.isArray(data.payments)||!data.payments.every(valid)||new Set(data.payments.map(p=>p.id)).size!==data.payments.length)throw Error();if(confirm('Replace your current '+payments.length+' payments with '+data.payments.length+' payments from this backup? Export your current ledger first if needed.'))commit(data.payments)}catch{$('message').textContent='Import failed. Choose a valid Complete Ledger JSON backup under 5 MB.'}finally{$('file').value=''}};
+render();
+</script></body></html>
