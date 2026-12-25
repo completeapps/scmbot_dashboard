@@ -34,17 +34,17 @@ sideNavBackdrop.addEventListener('click', closeNav);
 
 window.views.home = function (view) {
   const row = (label, id, text) => `<li><span class="meta-label">${label}:</span> <span class="meta-value" id="${id}">${text}</span></li>`;
-  view.innerHTML = hero('SCMBot Dashboard', 'Welcome to the SCMBot Dashboard!') + `
+  view.innerHTML = hero('SMBot Dashboard', 'Welcome to the SMBot Dashboard!') + `
     <section class="grid">
       <article class="card card-emphasis">
-        <h2 class="card-title">SCMBot</h2>
+        <h2 class="card-title">SMBot</h2>
         <ul class="meta-list">
           ${row('Status', 'botState', 'Checking…')}
           ${row('Health', 'botHealth', '–')}
           ${row('Food', 'botFood', '–')}
           ${row('Online for', 'botUptime', '–')}
           ${row('Creator', 'creator', 'DouOiledUp')}
-          ${row('Version', 'version', 'v2.3')}
+          ${row('Version', 'version', 'v2.4')}
           ${row('Active since', 'since', 'October 30, 2025')}
         </ul>
       </article>

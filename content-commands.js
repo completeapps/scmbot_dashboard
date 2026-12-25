@@ -1,5 +1,5 @@
 window.views.commands = function (view) {
-  view.innerHTML = hero('Commands', 'Documented commands for SCMBot. Some commands are still being developed.') + `
+  view.innerHTML = hero('Commands', 'Documented commands for SMBot. Some commands are still being developed.') + `
     <section class="commands-controls">
       <input type="search" id="commandSearch" class="command-search" placeholder="Search commands" aria-label="Search commands">
       <p class="hero-subtitle" id="commandNote">Click a command to copy it.</p>
@@ -35,27 +35,27 @@ window.views.commands = function (view) {
     c('.coords', 'info', A, "Says the bot's current coordinates and dimension in chat."),
     c('.leave', 'admin', A, "Makes the bot say goodbye and disconnect from the server (admin only)."),
 
-    c('.repo', 'info', A, "Sends the link to the SCMBot dashboard."),
+    c('.repo', 'info', A, "Sends the link to the SMBot dashboard."),
 
     // Info / utility
     c('.dox', 'info', P, "Returns collected information on the current player (concept/debug use only)."),
-    c('.health', 'info', A, "Shows the current health of SCMBot."),
-    c('.inventory', 'info', A, "Lists the items SCMBot is carrying."),
+    c('.health', 'info', A, "Shows the current health of SMBot."),
+    c('.inventory', 'info', A, "Lists the items SMBot is carrying."),
     c('.nearby', 'info', A, "Lists nearby players and entities around the bot."),
-    c('.lookat <player>', 'info', P, "Turns SCMBot to look at the specified player."),
+    c('.lookat <player>', 'info', P, "Turns SMBot to look at the specified player."),
     c('.time', 'info', A, "Shows the current in-game time."),
     c('.serverinfo', 'info', P, "Basic info about the connected server."),
     c('.locate <player>', 'info', P, "Attempts to locate a player's last known position."),
     c('.track <player>', 'info', P, "Tracks a player's movement for a short time."),
-    c('.afk', 'info', P, "Marks SCMBot as AFK and sends an auto-response."),
+    c('.afk', 'info', P, "Marks SMBot as AFK and sends an auto-response."),
 
     // Fun / social
     c('.magic8', 'fun', A, "Ask a question and get a Magic 8-Ball style answer."),
     c('.kidnap <player>', 'fun', P, "Teleports the target player to a nearby location (concept/roleplay only)."),
     c('.coinflip', 'fun', A, "Coin flip: heads or tails."),
     c('.roll', 'fun', A, "Rolls a random number."),
-    c('.dance', 'fun', P, "Makes SCMBot move in a dance pattern."),
-    c('.pose', 'fun', P, "Positions SCMBot in a screenshot pose."),
+    c('.dance', 'fun', P, "Makes SMBot move in a dance pattern."),
+    c('.pose', 'fun', P, "Positions SMBot in a screenshot pose."),
     c('.song', 'fun', P, "Prints lyrics or song lines."),
 
     // Movement
@@ -74,14 +74,14 @@ window.views.commands = function (view) {
     c('.descend', 'movement', P, "Safely moves downward."),
 
     // Admin
-    c('.shutdown', 'admin', A, "Safely disconnects SCMBot from the server."),
+    c('.shutdown', 'admin', A, "Safely disconnects SMBot from the server."),
     c('.restart', 'admin', A, "Restarts the bot process."),
     c('.reload', 'admin', P, "Reloads configuration and scripts."),
     c('.saveconfig', 'admin', P, "Saves current settings to config."),
     c('.sethome', 'admin', P, "Sets the current position as home."),
     c('.delhome', 'admin', P, "Removes the saved home position."),
-    c('.tp <player>', 'admin', P, "Teleports a player to SCMBot or a set location."),
-    c('.mute <player>', 'admin', A, "Marks a player as muted for SCMBot responses."),
+    c('.tp <player>', 'admin', P, "Teleports a player to SMBot or a set location."),
+    c('.mute <player>', 'admin', A, "Marks a player as muted for SMBot responses."),
     c('.unmute <player>', 'admin', A, "Stops ignoring a muted player."),
     c('.ban <player>', 'admin', P, "Adds a player to an internal ban list."),
     c('.kick <player>', 'admin', P, "Requests a kick for the target player.")
